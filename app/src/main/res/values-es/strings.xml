@@ -110,7 +110,4 @@
     <string name="light_seen_no">[ ✗ apagada ]</string>
     <string name="check_updates">[ buscar actualizaciones ]</string>
     <string name="check_updates_hint">abre la página de releases en el navegador; la app no se conecta a Internet</string>
-    <string name="gear_line">marcha %1$s · máx %2$d km/h</string>
-    <string name="status_locked">bloqueado</string>
-    <string name="status_unlocked">desbloqueado</string>
 </resources>

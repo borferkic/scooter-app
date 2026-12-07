@@ -111,7 +111,4 @@
     <string name="light_seen_no">[ ✗ off ]</string>
     <string name="check_updates">[ check for updates ]</string>
     <string name="check_updates_hint">opens the releases page in the browser; the app never connects to the Internet</string>
-    <string name="gear_line">gear %1$s · max %2$d km/h</string>
-    <string name="status_locked">locked</string>
-    <string name="status_unlocked">unlocked</string>
 </resources>
