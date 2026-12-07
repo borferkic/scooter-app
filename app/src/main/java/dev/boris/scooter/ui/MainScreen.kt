@@ -118,6 +118,15 @@ private fun Dashboard(repo: ScooterRepository, s: ScooterStatus, pending: Int?) 
             T("%.1f".format(s.speedKmh.coerceAtMost(99.9f)), size = 96, bold = true, digits = true)
             T(" " + stringResource(R.string.speed_unit), Modifier.padding(bottom = 14.dp), color = Bz.label, size = 16)
         }
+        // Línea de estado como en el boceto: marcha y máximo a la izquierda, bloqueo a la derecha.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            val gearNames = listOf(R.string.gear_eco, R.string.gear_d, R.string.gear_s, R.string.gear_walk)
+            val gearMax = listOf(10, 20, 30, 6)
+            val g = s.gear.coerceIn(0, 3)
+            T(stringResource(R.string.gear_line, stringResource(gearNames[g]), gearMax[g]), color = Bz.magenta, size = 13)
+            T(stringResource(if (s.locked) R.string.status_locked else R.string.status_unlocked),
+                color = if (s.locked) Bz.red else Bz.accent, size = 13)
+        }
     }
 
     // Datos
