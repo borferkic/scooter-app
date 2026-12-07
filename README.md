@@ -6,6 +6,7 @@
   <img src="https://img.shields.io/badge/Platform-Android%2012%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Platform: Android 12+" />
   <img src="https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin 2.0" />
   <img src="https://img.shields.io/badge/Jetpack-Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License: MIT" /></a>
   <br />
   <a href="https://paypal.me/borissdk"><img src="https://img.shields.io/badge/Donate-PayPal-00457C?style=flat-square&logo=paypal&logoColor=white" alt="Donate with PayPal" /></a>
   <a href="https://patreon.com/borissdk"><img src="https://img.shields.io/badge/Support-Patreon-F96854?style=flat-square&logo=patreon&logoColor=white" alt="Support on Patreon" /></a>
@@ -17,7 +18,7 @@
 
 **A native Android app for my electric scooter: it talks to it directly over Bluetooth LE, with no Internet, no account and no telemetry.**
 
-Version: `0.1.0`.
+Latest release: `0.1.0`.
 
 ---
 
@@ -45,8 +46,8 @@ Version: `0.1.0`.
 
 ## Quick start
 
-1. Build the APK (see Build) or take it from whoever built it for you.
-2. Install it: `adb install -r app/build/outputs/apk/release/app-release.apk`.
+1. Download `scooter-0.1.0.apk` from the [latest release](https://github.com/borferkic/scooter-app/releases/latest), or build it (see Build and run).
+2. Install it on the phone, or with `adb install -r scooter-0.1.0.apk`.
 3. Open **Scooter**, allow Bluetooth, type the PIN and press `[ connect ]`.
 
 > [!IMPORTANT]
@@ -97,10 +98,11 @@ Version: `0.1.0`.
 ## Privacy and safety
 
 - **No Internet**: the app does not declare the `INTERNET` permission. It asks only for Bluetooth (scan and connect), the foreground service and notifications.
-- **No telemetry**: no analytics, no account, no cloud.
+- **No telemetry**: no analytics, no account, no cloud. The app makes no network connection at all.
+- **Local data only**: the saved PIN and settings stay in the app's private storage on the phone, excluded from backups.
 - **PIN**: never written in the code or in the logs. In the app it is kept only if you tick `remember PIN on this phone`.
 
-## Build
+## Build and run
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
@@ -111,13 +113,16 @@ Set `sdk.dir=/path/to/Android/Sdk` in `local.properties` first. The APK is writt
 ## Project structure
 
 ```text
-app/src/main/java/dev/boris/scooter/
-├── ble/        ScooterConnection (GATT), LockController
-├── data/       ScooterRepository, PinStore (Android Keystore)
-├── protocol/   Frame, Commands, ScooterStatus
-├── service/    ScooterService (foreground service)
-└── ui/         MainActivity, Home, Diagnostics, About, Theme
-tools/          Python scripts used to study the protocol
+scooter-app/
+├── app/src/main/java/dev/boris/scooter/
+│   ├── ble/        # GATT connection (ScooterConnection) and lock with read-back (LockController)
+│   ├── data/       # ScooterRepository and the encrypted PIN (PinStore, Android Keystore)
+│   ├── protocol/   # frames, commands and status decoding
+│   ├── service/    # foreground service that keeps the connection
+│   └── ui/         # Home, Diagnostics and About screens, theme
+├── app/src/test/   # protocol unit tests
+├── docs/images/    # README images
+└── tools/          # Python scripts used to study the protocol
 ```
 
 `tools/` holds the Python scripts (with [bleak](https://github.com/hbldh/bleak)) used to work out the protocol: connection, controls, speed, limits and PIN change. The PIN goes in the `SCOOTER_PIN` environment variable (`PIN_ACTUAL` / `PIN_NUEVO` in `cambiar_pin.py`), never in the code:
@@ -126,9 +131,9 @@ tools/          Python scripts used to study the protocol
 read -s -p "PIN: " SCOOTER_PIN && echo && SCOOTER_PIN=$SCOOTER_PIN ./venv/bin/python controles.py
 ```
 
-## Author
+## License and contributing
 
-Made by **Boris SdK** · [github.com/borferkic](https://github.com/borferkic) · [@borissdk](https://instagram.com/borissdk)
+Scooter is distributed under the MIT License. See [LICENSE](LICENSE).
 
 ## Support the project
 
@@ -145,7 +150,7 @@ If you like Scooter and find it useful, you can support its development through 
 
 **Una app Android nativa para mi scooter eléctrico: habla con él directamente por Bluetooth LE, sin Internet, sin cuenta y sin telemetría.**
 
-Versión: `0.1.0`.
+Última versión: `0.1.0`.
 
 ### Funcionalidades
 
@@ -171,8 +176,8 @@ Versión: `0.1.0`.
 
 ### Inicio rápido
 
-1. Compila el APK (ver Compilar).
-2. Instálalo: `adb install -r app/build/outputs/apk/release/app-release.apk`.
+1. Descarga `scooter-0.1.0.apk` del [último release](https://github.com/borferkic/scooter-app/releases/latest), o compílalo (ver Compilar y ejecutar).
+2. Instálalo en el teléfono, o con `adb install -r scooter-0.1.0.apk`.
 3. Abre **Scooter**, permite el Bluetooth, escribe el PIN y pulsa `[ conectar ]`.
 
 > [!IMPORTANT]
@@ -195,10 +200,11 @@ Versión: `0.1.0`.
 ### Privacidad y seguridad
 
 - **Sin Internet**: la app no declara el permiso `INTERNET`. Solo pide Bluetooth (buscar y conectar), el servicio en primer plano y notificaciones.
-- **Sin telemetría**: sin analíticas, sin cuenta y sin nube.
+- **Sin telemetría**: sin analíticas, sin cuenta y sin nube. La app no hace ninguna conexión de red.
+- **Solo datos locales**: el PIN guardado y los ajustes quedan en el almacenamiento privado de la app en el teléfono, fuera de las copias de seguridad.
 - **PIN**: nunca está escrito en el código ni en los registros. En la app solo se guarda si marcas `recordar PIN en este teléfono`.
 
-### Compilar
+### Compilar y ejecutar
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
@@ -216,9 +222,9 @@ Antes, pon `sdk.dir=/ruta/a/Android/Sdk` en `local.properties`. El APK queda en 
 read -s -p "PIN: " SCOOTER_PIN && echo && SCOOTER_PIN=$SCOOTER_PIN ./venv/bin/python controles.py
 ```
 
-### Autor
+### Licencia y contribuciones
 
-Hecho por **Boris SdK** · [github.com/borferkic](https://github.com/borferkic) · [@borissdk](https://instagram.com/borissdk)
+Scooter se distribuye bajo la licencia MIT. Consulta [LICENSE](LICENSE).
 
 ### Apoya el proyecto
 
