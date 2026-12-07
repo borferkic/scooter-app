@@ -20,6 +20,10 @@
 
 Latest release: `0.1.0`.
 
+<div align="center">
+  <img alt="Home screen connected to the scooter, with speed, battery, controls and gears" src="docs/images/home-connected.png" width="420" />
+</div>
+
 ---
 
 ## Features
@@ -43,6 +47,12 @@ Latest release: `0.1.0`.
 - **Borizilla style**
   - Dark theme in the Omarchy terminal look, with the Borizilla logo riding a scooter as the icon.
   - English and Spanish, following the phone's language.
+
+## Screenshots
+
+| Diagnostics | About |
+|---|---|
+| ![Diagnostics with the speed test per gear, response, signal and live frames](docs/images/diagnostics-speed-test.png) | ![About with contact links, version and permissions](docs/images/about.png) |
 
 ## Quick start
 
@@ -152,6 +162,10 @@ If you like Scooter and find it useful, you can support its development through 
 
 Última versión: `0.1.0`.
 
+<div align="center">
+  <img alt="Pantalla de inicio conectada al scooter, con velocidad, batería, controles y marchas" src="docs/images/home-connected.png" width="420" />
+</div>
+
 ### Funcionalidades
 
 - **Inicio**
@@ -173,6 +187,12 @@ If you like Scooter and find it useful, you can support its development through 
 - **Estilo Borizilla**
   - Tema oscuro con el aspecto de terminal de Omarchy, y de icono el logo de Borizilla montado en un scooter.
   - Español e inglés, según el idioma del teléfono.
+
+### Capturas
+
+| Diagnóstico | About |
+|---|---|
+| ![Diagnóstico con la prueba de velocidad por marcha, respuesta, señal y tramas en vivo](docs/images/diagnostics-speed-test.png) | ![About con los enlaces de contacto, la versión y los permisos](docs/images/about.png) |
 
 ### Inicio rápido
 
