@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (default). Spanish is in values-es. -->
+<resources>
+    <string name="app_name">Scooter</string>
+
+    <string name="nav_home">home</string>
+    <string name="nav_diag">diagnostics</string>
+    <string name="nav_about">about</string>
+
+    <string name="state_idle">● disconnected</string>
+    <string name="state_scanning">● searching…</string>
+    <string name="state_connecting">● connecting…</string>
+    <string name="state_auth">● checking PIN…</string>
+    <string name="state_ready">● connected</string>
+    <string name="state_reconnecting">● reconnecting (%1$d)…</string>
+    <string name="state_wrong_pin">● wrong PIN</string>
+    <string name="state_failed">● error</string>
+
+    <string name="speed">speed</string>
+    <string name="speed_unit">km/h</string>
+    <string name="battery">battery</string>
+    <string name="trip">trip</string>
+    <string name="total">total</string>
+    <string name="ride_time">time</string>
+    <string name="km_value">%1$.1f km</string>
+
+    <string name="lock">[ lock ]</string>
+    <string name="lock_hint">turns the scooter off</string>
+    <string name="unlock">[ unlock ]</string>
+    <string name="unlock_hint">scooter is locked</string>
+    <string name="light">[ light ]</string>
+    <string name="autopilot">[ autopilot ]</string>
+    <string name="assist">[ assist ]</string>
+    <string name="on">on</string>
+    <string name="off">off</string>
+    <string name="confirmed">confirmed</string>
+    <string name="waiting">waiting…</string>
+
+    <string name="gear_title">gear · max km/h</string>
+    <string name="gear_eco">ECO</string>
+    <string name="gear_d">D</string>
+    <string name="gear_s">S</string>
+    <string name="gear_walk">WALK</string>
+
+    <string name="connect_title">~/connect</string>
+    <string name="pin_label">PIN</string>
+    <string name="pin_hint">1 to 6 digits</string>
+    <string name="remember_pin">remember PIN on this phone</string>
+    <string name="connect">[ connect ]</string>
+    <string name="disconnect">[ disconnect ]</string>
+    <string name="forget_pin">[ forget saved PIN ]</string>
+    <string name="permission_needed">The app needs the Bluetooth permission to talk to the scooter. It asks for nothing else.</string>
+    <string name="grant">[ allow Bluetooth ]</string>
+    <string name="bt_off">Bluetooth is off. Turn it on to connect.</string>
+    <string name="failed_detail">The scooter did not expose the expected service.</string>
+
+    <string name="msg_locked">Locked. The scooter turned off.</string>
+    <string name="msg_unlocked">Unlocked.</string>
+    <string name="msg_refused_moving">Stop before locking.</string>
+    <string name="msg_not_confirmed">The scooter did not confirm the change.</string>
+    <string name="msg_not_connected">Not connected.</string>
+    <string name="msg_no_ack">The scooter did not answer.</string>
+    <string name="msg_log_saved">Log saved.</string>
+    <string name="msg_wrong_pin">Wrong PIN. Nothing was retried, so the scooter is not blocked.</string>
+
+    <string name="diag_title">~/diagnostics</string>
+    <string name="unknown_byte">unknown byte 10: %1$s</string>
+    <string name="speed_test_title">speed test · max measured</string>
+    <string name="speed_test_start">[ start speed test ]</string>
+    <string name="speed_test_stop">[ stop test ]</string>
+    <string name="speed_test_hint">Accelerate in each gear with the wheel off the ground. The app keeps the top speed of each gear.</string>
+    <string name="limits_fixed">firmware limits: eco 10 · D 20 · S 30 · walk 6 (cannot be changed)</string>
+    <string name="latency">response</string>
+    <string name="signal">signal</string>
+    <string name="reconnections">reconnections</string>
+    <string name="ms_value">%1$d ms</string>
+    <string name="dbm_value">%1$d dBm</string>
+    <string name="selftest_title">self-test</string>
+    <string name="selftest_run">[ run self-test ]</string>
+    <string name="check_pin">PIN accepted</string>
+    <string name="check_status">status frame with valid checksum</string>
+    <string name="check_latency">response under 300 ms</string>
+    <string name="check_signal">signal readable</string>
+    <string name="check_walk">walk mode present</string>
+    <string name="log_title">live frames · PIN hidden</string>
+    <string name="export">[ export ]</string>
+
+    <string name="about_title">~/about</string>
+    <string name="contact">contact</string>
+    <string name="app_section">the app</string>
+    <string name="version">version %1$s</string>
+    <string name="scooter_id">scooter %1$s</string>
+    <string name="only_bt">Bluetooth permissions only</string>
+    <string name="languages">español · english</string>
+
+    <string name="notif_channel">Scooter connection</string>
+    <string name="notif_connected">Connected to the scooter</string>
+    <string name="notif_connecting">Connecting to the scooter…</string>
+    <string name="notif_disconnect">Disconnect</string>
+</resources>

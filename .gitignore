@@ -1,0 +1,14 @@
+build/
+app/build/
+.gradle/
+.tools/
+local.properties
+*.apk
+*.aab
+logs/
+tools/venv/
+tools/pin.txt
+__pycache__/
+.idea/
+*.iml
+.kotlin/
