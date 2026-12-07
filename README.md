@@ -18,7 +18,7 @@
 
 **A native Android app for my electric scooter: it talks to it directly over Bluetooth LE, with no Internet, no account and no telemetry.**
 
-Latest release: `0.2.0`.
+Latest release: `0.3.0`.
 
 <div align="center">
   <img alt="Home screen connected to the scooter, with speed, battery, controls and gears" src="docs/images/home-connected.png" width="420" />
@@ -56,8 +56,8 @@ Latest release: `0.2.0`.
 
 ## Quick start
 
-1. Download `scooter-0.2.0.apk` from the [latest release](https://github.com/borferkic/scooter-app/releases/latest), or build it (see Build and run).
-2. Install it on the phone, or with `adb install -r scooter-0.2.0.apk`.
+1. Download `scooter-0.3.0.apk` from the [latest release](https://github.com/borferkic/scooter-app/releases/latest), or build it (see Build and run).
+2. Install it on the phone, or with `adb install -r scooter-0.3.0.apk`.
 3. Open **Scooter**, allow Bluetooth, type the PIN and press `[ connect ]`.
 
 > [!IMPORTANT]
@@ -160,7 +160,7 @@ If you like Scooter and find it useful, you can support its development through 
 
 **Una app Android nativa para mi scooter eléctrico: habla con él directamente por Bluetooth LE, sin Internet, sin cuenta y sin telemetría.**
 
-Última versión: `0.2.0`.
+Última versión: `0.3.0`.
 
 <div align="center">
   <img alt="Pantalla de inicio conectada al scooter, con velocidad, batería, controles y marchas" src="docs/images/home-connected.png" width="420" />
@@ -196,8 +196,8 @@ If you like Scooter and find it useful, you can support its development through 
 
 ### Inicio rápido
 
-1. Descarga `scooter-0.2.0.apk` del [último release](https://github.com/borferkic/scooter-app/releases/latest), o compílalo (ver Compilar y ejecutar).
-2. Instálalo en el teléfono, o con `adb install -r scooter-0.2.0.apk`.
+1. Descarga `scooter-0.3.0.apk` del [último release](https://github.com/borferkic/scooter-app/releases/latest), o compílalo (ver Compilar y ejecutar).
+2. Instálalo en el teléfono, o con `adb install -r scooter-0.3.0.apk`.
 3. Abre **Scooter**, permite el Bluetooth, escribe el PIN y pulsa `[ conectar ]`.
 
 > [!IMPORTANT]
