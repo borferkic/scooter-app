@@ -15,7 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import dev.boris.scooter.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -37,6 +39,11 @@ object Bz {
     val cyan = Color(0xFF5FC4B4)
     val logo = Color(0xFFFF4FE0)
     val mono = FontFamily.Monospace
+    /** Orbitron (SIL OFL 1.1), incluida en la app: solo para números. */
+    val digits = FontFamily(
+        Font(R.font.orbitron_medium, FontWeight.Medium),
+        Font(R.font.orbitron_bold, FontWeight.Bold),
+    )
 }
 
 @Composable
@@ -62,11 +69,12 @@ fun T(
     size: Int = 13,
     bold: Boolean = false,
     textAlign: androidx.compose.ui.text.style.TextAlign? = null,
+    digits: Boolean = false,
 ) = Text(
     text, modifier, textAlign = textAlign,
-    color = color, fontSize = size.sp, fontFamily = Bz.mono,
+    color = color, fontSize = size.sp, fontFamily = if (digits) Bz.digits else Bz.mono,
     fontWeight = if (bold) FontWeight.Bold else FontWeight.Normal,
-    lineHeight = (size * 1.35f).sp,
+    lineHeight = (size * if (digits) 1.1f else 1.35f).sp,
 )
 
 /** Panel cuadrado con borde fino, sin esquinas redondeadas. */

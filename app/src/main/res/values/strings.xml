@@ -97,4 +97,18 @@
     <string name="notif_connected">Connected to the scooter</string>
     <string name="notif_connecting">Connecting to the scooter…</string>
     <string name="notif_disconnect">Disconnect</string>
+    <string name="disconnect_title">~/disconnect</string>
+    <string name="disconnect_question">Disconnect from the scooter? It stays switched on and unlocked.</string>
+    <string name="cancel">[ cancel ]</string>
+    <string name="light_test_title">rear light test</string>
+    <string name="light_test_run">[ run light test ]</string>
+    <string name="light_test_hint">Look at the rear light and mark what you see in each step.</string>
+    <string name="light_step">step %1$d · light mode %2$d</string>
+    <string name="light_step_restore">back to how it was</string>
+    <string name="light_ack_ok">scooter confirmed</string>
+    <string name="light_ack_missing">no answer from the scooter</string>
+    <string name="light_seen_yes">[ ✓ on ]</string>
+    <string name="light_seen_no">[ ✗ off ]</string>
+    <string name="check_updates">[ check for updates ]</string>
+    <string name="check_updates_hint">opens the releases page in the browser; the app never connects to the Internet</string>
 </resources>

@@ -96,4 +96,18 @@
     <string name="notif_connected">Conectado al scooter</string>
     <string name="notif_connecting">Conectando con el scooter…</string>
     <string name="notif_disconnect">Desconectar</string>
+    <string name="disconnect_title">~/desconectar</string>
+    <string name="disconnect_question">¿Desconectar del scooter? Seguirá encendido y desbloqueado.</string>
+    <string name="cancel">[ cancelar ]</string>
+    <string name="light_test_title">test de la luz trasera</string>
+    <string name="light_test_run">[ probar luz trasera ]</string>
+    <string name="light_test_hint">Mira la luz trasera y marca lo que ves en cada paso.</string>
+    <string name="light_step">paso %1$d · luz en modo %2$d</string>
+    <string name="light_step_restore">vuelta a como estaba</string>
+    <string name="light_ack_ok">el scooter confirmó</string>
+    <string name="light_ack_missing">el scooter no respondió</string>
+    <string name="light_seen_yes">[ ✓ encendida ]</string>
+    <string name="light_seen_no">[ ✗ apagada ]</string>
+    <string name="check_updates">[ buscar actualizaciones ]</string>
+    <string name="check_updates_hint">abre la página de releases en el navegador; la app no se conecta a Internet</string>
 </resources>

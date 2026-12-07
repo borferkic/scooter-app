@@ -45,6 +45,13 @@ fun AboutScreen() {
         T(stringResource(R.string.scooter_id, ScooterRepository.SCOOTER_NAME), size = 12)
         Row { T("✓ ", color = Bz.accent, size = 12); T(stringResource(R.string.only_bt), size = 12) }
         Row { T("✓ ", color = Bz.accent, size = 12); T(stringResource(R.string.languages), size = 12) }
+        // Solo abre el navegador: la app no tiene permiso de Internet ni consulta nada por su cuenta.
+        val context = LocalContext.current
+        BoxButton(stringResource(R.string.check_updates), Modifier.fillMaxWidth(), minHeight = 44.dp,
+            color = Bz.accent, borderColor = Bz.accent) {
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ScooterRepository.RELEASES_URL))) }
+        }
+        T(stringResource(R.string.check_updates_hint), color = Bz.label, size = 10)
     }
 }
 

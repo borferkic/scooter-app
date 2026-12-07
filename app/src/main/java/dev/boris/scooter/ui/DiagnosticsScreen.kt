@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -33,6 +34,7 @@ fun DiagnosticsScreen(repo: ScooterRepository, onExportLog: () -> Unit) {
     val test by repo.speedTest.collectAsStateWithLifecycle()
     val selfTest by repo.selfTest.collectAsStateWithLifecycle()
     val log by repo.connection.diagnostics.collectAsStateWithLifecycle()
+    val lightTest by repo.lightTest.collectAsStateWithLifecycle()
     val ready = state == ConnectionState.Ready
 
     // Estado de la conexión
@@ -77,6 +79,35 @@ fun DiagnosticsScreen(repo: ScooterRepository, onExportLog: () -> Unit) {
         Metric(stringResource(R.string.reconnections), reconnections.toString(), Bz.fg, Modifier.weight(1f))
     }
 
+    // Test de la luz trasera: la app cambia el modo de luz y tú marcas lo que ves.
+    Panel(Modifier.fillMaxWidth(), title = stringResource(R.string.light_test_title)) {
+        lightTest.steps.forEachIndexed { i, step ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                val mark = when (step.seen) { true -> "✓ "; false -> "✗ "; null -> "… " }
+                T(mark, color = when (step.seen) { true -> Bz.accent; false -> Bz.red; null -> Bz.orange }, size = 12)
+                Column {
+                    T(stringResource(R.string.light_step, i + 1, step.mode), size = 12)
+                    T(stringResource(if (step.acked) R.string.light_ack_ok else R.string.light_ack_missing),
+                        color = if (step.acked) Bz.label else Bz.red, size = 10)
+                }
+            }
+        }
+        val waiting = lightTest.running && lightTest.steps.lastOrNull()?.seen == null && lightTest.steps.isNotEmpty()
+        if (waiting) {
+            T(stringResource(R.string.light_test_hint), color = Bz.label, size = 10)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                BoxButton(stringResource(R.string.light_seen_yes), Modifier.weight(1f), minHeight = 44.dp,
+                    color = Bz.accent, borderColor = Bz.accent) { repo.markLightSeen(true) }
+                BoxButton(stringResource(R.string.light_seen_no), Modifier.weight(1f), minHeight = 44.dp,
+                    color = Bz.red, borderColor = Bz.red) { repo.markLightSeen(false) }
+            }
+        } else if (!lightTest.running) {
+            if (lightTest.steps.isNotEmpty()) T(stringResource(R.string.light_step_restore), color = Bz.label, size = 10)
+            BoxButton(stringResource(R.string.light_test_run), Modifier.fillMaxWidth(), minHeight = 44.dp,
+                color = Bz.orange, borderColor = Bz.orange, enabled = ready) { repo.startLightTest() }
+        }
+    }
+
     // Autodiagnóstico (solo lee, no cambia nada del scooter)
     Panel(Modifier.fillMaxWidth(), title = stringResource(R.string.selftest_title)) {
         selfTest.forEach { item ->
@@ -101,6 +132,6 @@ fun DiagnosticsScreen(repo: ScooterRepository, onExportLog: () -> Unit) {
 @Composable
 private fun Metric(label: String, value: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier) {
     Panel(modifier, title = label, padding = 8.dp) {
-        T(value, color = color, size = 16, bold = true)
+        T(value, color = color, size = 14, bold = true, digits = true)
     }
 }

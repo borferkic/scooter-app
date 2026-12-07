@@ -25,6 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -41,6 +42,11 @@ import kotlinx.coroutines.withTimeoutOrNull
 data class UserMessage(@StringRes val text: Int, val id: Long = System.nanoTime())
 
 data class SpeedTest(val running: Boolean = false, val maxByGear: Map<Int, Float> = emptyMap())
+
+/** Un paso del test de la luz trasera: modo enviado, si el scooter lo confirmó y lo que vio Boris. */
+data class LightStep(val mode: Int, val acked: Boolean, val seen: Boolean? = null)
+
+data class LightTest(val running: Boolean = false, val steps: List<LightStep> = emptyList())
 
 data class SelfTestItem(@StringRes val label: Int, val ok: Boolean)
 
@@ -74,6 +80,10 @@ class ScooterRepository(private val context: Context) {
 
     private val _selfTest = MutableStateFlow<List<SelfTestItem>>(emptyList())
     val selfTest: StateFlow<List<SelfTestItem>> = _selfTest
+
+    private val _lightTest = MutableStateFlow(LightTest())
+    val lightTest: StateFlow<LightTest> = _lightTest
+    private var lightBefore = 0
 
     private val _status = MutableStateFlow<ScooterStatus?>(null)
     val status: StateFlow<ScooterStatus?> = _status
@@ -128,6 +138,7 @@ class ScooterRepository(private val context: Context) {
 
     fun disconnect() {
         _scanning.value = false
+        _lightTest.value = LightTest()
         connection.disconnect()
         _status.value = null
     }
@@ -165,6 +176,47 @@ class ScooterRepository(private val context: Context) {
             SelfTestItem(R.string.check_signal, rssi != null),
             SelfTestItem(R.string.check_walk, st?.hasWalkMode != false),
         )
+    }
+
+    /**
+     * Test de la luz trasera: enciende la luz en modo 1 y luego en modo 2.
+     * Tras cada paso, Boris marca si la luz trasera se ve encendida; al final
+     * se deja la luz como estaba.
+     */
+    fun startLightTest() = scope.launch {
+        if (connection.state.value != ConnectionState.Ready || _lightTest.value.running) return@launch
+        lightBefore = if (_status.value?.lightOn == true) 1 else 0
+        _lightTest.value = LightTest(running = true)
+        runLightStep(LIGHT_TEST_MODES.first())
+    }
+
+    fun markLightSeen(seen: Boolean) = scope.launch {
+        val test = _lightTest.value
+        val last = test.steps.lastOrNull() ?: return@launch
+        if (!test.running || last.seen != null) return@launch
+        _lightTest.value = test.copy(steps = test.steps.dropLast(1) + last.copy(seen = seen))
+        val next = LIGHT_TEST_MODES.getOrNull(test.steps.size)
+        if (next != null) {
+            runLightStep(next)
+        } else {
+            sendWithAck(Commands.CODE_LIGHT, Commands.light(lightBefore))
+            _lightTest.value = _lightTest.value.copy(running = false)
+        }
+    }
+
+    private suspend fun runLightStep(mode: Int) {
+        val acked = sendWithAck(Commands.CODE_LIGHT, Commands.light(mode))
+        _lightTest.value = _lightTest.value.copy(steps = _lightTest.value.steps + LightStep(mode, acked))
+    }
+
+    private suspend fun sendWithAck(code: Int, frame: ByteArray): Boolean = coroutineScope {
+        val ack = async(start = CoroutineStart.UNDISPATCHED) {
+            withTimeoutOrNull(ACK_TIMEOUT_MS) {
+                connection.responses.filterIsInstance<ScooterResponse.Ack>().filter { it.code == code }.first()
+            }
+        }
+        if (!connection.send(frame)) { ack.cancel(); return@coroutineScope false }
+        ack.await() != null
     }
 
     fun logText(): String = connection.diagnostics.value.joinToString("\n")
@@ -233,5 +285,8 @@ class ScooterRepository(private val context: Context) {
         const val SCOOTER_NAME = "DM-2509120001E7"
         private const val ACK_TIMEOUT_MS = 1_500L
         private const val SCAN_TIMEOUT_MS = 8_000L
+        /** Modos de luz que acepta la orden A5 05 04 (0 apagada, 1 encendida, 2 otro modo). */
+        private val LIGHT_TEST_MODES = listOf(1, 2)
+        const val RELEASES_URL = "https://github.com/borferkic/scooter-app/releases/latest"
     }
 }

@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.boris.scooter.R
 import dev.boris.scooter.ble.ConnectionState
@@ -113,29 +114,30 @@ private fun Dashboard(repo: ScooterRepository, s: ScooterStatus, pending: Int?) 
     // Velocidad
     Panel(Modifier.fillMaxWidth(), title = stringResource(R.string.speed), background = Bz.panel, padding = 16.dp) {
         Row(verticalAlignment = Alignment.Bottom) {
-            T("%.1f".format(s.speedKmh), size = 64, bold = true)
-            T(" " + stringResource(R.string.speed_unit), Modifier.padding(bottom = 12.dp), color = Bz.label, size = 16)
+            // Orbitron a 96 sp: "99.9" cabe con el "km/h" al lado (máximo considerado).
+            T("%.1f".format(s.speedKmh.coerceAtMost(99.9f)), size = 96, bold = true, digits = true)
+            T(" " + stringResource(R.string.speed_unit), Modifier.padding(bottom = 14.dp), color = Bz.label, size = 16)
         }
     }
 
     // Datos
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Panel(Modifier.weight(1f), title = stringResource(R.string.battery)) {
-            T("${s.batteryPercent} %", size = 20, bold = true, color = batteryColor(s.batteryPercent))
+            BigValue("${s.batteryPercent}", "%", batteryColor(s.batteryPercent))
             Box(Modifier.fillMaxWidth().height(4.dp).background(Bz.lighter)) {
                 Box(Modifier.fillMaxWidth(s.batteryPercent.coerceIn(0, 100) / 100f).height(4.dp).background(batteryColor(s.batteryPercent)))
             }
         }
         Panel(Modifier.weight(1f), title = stringResource(R.string.trip)) {
-            T(stringResource(R.string.km_value, s.tripKm), size = 20, bold = true)
+            BigValue("%.1f".format(s.tripKm), "km")
         }
     }
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Panel(Modifier.weight(1f), title = stringResource(R.string.total)) {
-            T(stringResource(R.string.km_value, s.totalKm), size = 20, bold = true)
+            BigValue("%.1f".format(s.totalKm), "km")
         }
         Panel(Modifier.weight(1f), title = stringResource(R.string.ride_time)) {
-            T(formatTime(s.tripSeconds), size = 20, bold = true)
+            BigValue(formatTime(s.tripSeconds), null)
         }
     }
 
@@ -167,7 +169,38 @@ private fun Dashboard(repo: ScooterRepository, s: ScooterStatus, pending: Int?) 
         GearButton(stringResource(R.string.gear_walk), "6 km/h", s.gear == 3, busy, Modifier.fillMaxWidth(), inline = true) { repo.setGear(3) }
     }
 
-    BoxButton(stringResource(R.string.disconnect), Modifier.fillMaxWidth(), minHeight = 44.dp, enabled = !busy, onClick = repo::disconnect)
+    DisconnectButton(repo, enabled = !busy)
+}
+
+/** Número grande en Orbitron (28 sp: caben 9999.9 km) con la unidad pequeña al lado. */
+@Composable
+private fun BigValue(value: String, unit: String?, color: Color = Bz.fg) {
+    Row(verticalAlignment = Alignment.Bottom) {
+        T(value, size = 28, bold = true, color = color, digits = true)
+        if (unit != null) T(" $unit", Modifier.padding(bottom = 3.dp), color = Bz.label, size = 12)
+    }
+}
+
+/** [ desconectar ] en rojo; pide confirmación antes de cortar la conexión. */
+@Composable
+fun DisconnectButton(repo: ScooterRepository, enabled: Boolean = true) {
+    var confirm by remember { mutableStateOf(false) }
+    BoxButton(
+        stringResource(R.string.disconnect), Modifier.fillMaxWidth(), minHeight = 44.dp,
+        color = Bz.red, borderColor = Bz.red, enabled = enabled,
+    ) { confirm = true }
+    if (confirm) {
+        Dialog(onDismissRequest = { confirm = false }) {
+            Panel(Modifier.fillMaxWidth(), title = stringResource(R.string.disconnect_title), background = Bz.panel, borderColor = Bz.red, padding = 16.dp) {
+                T(stringResource(R.string.disconnect_question), size = 14)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    BoxButton(stringResource(R.string.cancel), Modifier.weight(1f), minHeight = 48.dp) { confirm = false }
+                    BoxButton(stringResource(R.string.disconnect), Modifier.weight(1f), minHeight = 48.dp,
+                        borderColor = Bz.red, filled = true) { confirm = false; repo.disconnect() }
+                }
+            }
+        }
+    }
 }
 
 @Composable
