@@ -3,6 +3,8 @@
 
   <h1>Scooter</h1>
 
+  <a href="https://github.com/borferkic/scooter-app/releases/latest"><img src="https://img.shields.io/github/v/release/borferkic/scooter-app?style=flat-square&color=2ea44f" alt="Latest release" /></a>
+  <a href="https://github.com/borferkic/scooter-app/releases"><img src="https://img.shields.io/github/downloads/borferkic/scooter-app/total?style=flat-square&color=555" alt="Downloads" /></a>
   <img src="https://img.shields.io/badge/Platform-Android%2012%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Platform: Android 12+" />
   <img src="https://img.shields.io/badge/Kotlin-2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin 2.0" />
   <img src="https://img.shields.io/badge/Jetpack-Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
